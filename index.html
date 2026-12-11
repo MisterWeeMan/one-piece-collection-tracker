@@ -606,7 +606,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
   // deleted: { CODE: timestamp } are the tombstones of deleted cards (without them a deletion
   // would be undone by merging with another device); history: { 'YYYY-MM-DD': {t, owned, target} }.
   var meta = { deleted: {}, history: {} };
-  var state = { cards: [], filter: 'all', setFilter: '', rarityFilter: '', categoryFilter: '', search: '', searches: {}, collapsed: {}, view: 'checklist', wishSetFilter: '', wishRarityFilter: '' };
+  var state = { cards: [], filter: 'all', setFilter: '', rarityFilter: '', categoryFilter: '', search: '', searches: {}, collapsed: {}, view: 'checklist', wishSetFilter: '', wishRarityFilter: '', statsCategory: '' };
 
   // Real chronological order of the sets (card code), newest first.
   // Used to sort the checklist groups automatically: nothing is stored, it is
@@ -1292,10 +1292,12 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     });
     var setNames = Object.keys(bySet);
     var setsComplete = setNames.filter(function(n){ return bySet[n].owned >= bySet[n].target; }).length;
-    // Every incomplete set, the closest to completion first.
+    // Every incomplete set, the highest completion percentage first.
+    var setCat = {};
+    cards.forEach(function(c){ if(!setCat[c.set]) setCat[c.set] = setCategory(c.code) || 'other'; });
     var incomplete = setNames.filter(function(n){ return bySet[n].owned < bySet[n].target; })
-      .map(function(n){ var b = bySet[n]; return { name: n, missing: b.target - b.owned, pct: b.owned / b.target * 100 }; })
-      .sort(function(a,b){ return a.missing - b.missing || a.name.localeCompare(b.name); });
+      .map(function(n){ var b = bySet[n]; return { name: n, cat: setCat[n], missing: b.target - b.owned, pct: b.owned / b.target * 100 }; })
+      .sort(function(a,b){ return b.pct - a.pct || a.name.localeCompare(b.name); });
     var rarityKeys = Object.keys(byRarity).sort(rarityCmp);
     var missing = L.missingByRarity(cards);
     incomplete.forEach(function(s){
@@ -1430,12 +1432,19 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     CATEGORY_LABELS.forEach(function(c){ if(st.byCategory[c[0]]) html += statRow(c[1], st.byCategory[c[0]]); });
     html += '</div><div class="ov-right"><h4 class="stats-sub">Completamento per rarità</h4>' + rarityRings(st) + '</div></div></div>';
 
-    html += '<div class="stats-section stats-wide"><h3>Set da completare (' + st.incomplete.length + ')</h3>';
+    var shown = st.incomplete.filter(function(a){ return !state.statsCategory || a.cat === state.statsCategory; });
+    html += '<div class="stats-section stats-wide"><h3>Set da completare (' + shown.length + ')</h3>';
     if(st.incomplete.length === 0){
       html += '<p class="stats-note" style="margin:0;">Tutti i set sono completi.</p>';
     } else {
-      html += '<p class="stats-note" style="margin:0 0 10px;">Dal più vicino al completamento. Tocca un set per aprirlo.</p><div class="almost-list">';
-      st.incomplete.forEach(function(a){
+      html += '<select class="sel" data-stats-category aria-label="Tipo di set" style="margin-bottom:10px;"><option value="">Tutti i tipi</option>';
+      CATEGORY_LABELS.forEach(function(c){
+        html += '<option value="' + c[0] + '"' + (state.statsCategory === c[0] ? ' selected' : '') + '>' + c[1] + '</option>';
+      });
+      html += '</select>'
+        + '<p class="stats-note" style="margin:0 0 10px;">Dalla percentuale più alta. Tocca un set per aprirlo.</p><div class="almost-list">';
+      if(shown.length === 0) html += '<p class="stats-note" style="margin:0;">Nessun set da completare di questo tipo.</p>';
+      shown.forEach(function(a){
         html += '<button class="almost-row" data-goto-set="' + escapeHtml(a.name) + '">'
           + '<div class="almost-top"><span class="almost-name">' + escapeHtml(a.name) + '</span>'
           + '<span class="almost-missing">' + fmtPctDown(a.pct) + '%</span></div>'
@@ -1679,6 +1688,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
 
   // Trade list: the version selector of a tile. "m:" moves the copies to that version, "a:" adds it as a separate tile (1 copy).
   document.getElementById('list-container').addEventListener('change', function(e){
+    if(e.target.closest('[data-stats-category]')){ state.statsCategory = e.target.value; renderStats(); return; }
     var sel = e.target.closest('[data-trade-version]');
     if(!sel || !sel.value) return;
     var tc = findCard(sel.getAttribute('data-trade-version'));
