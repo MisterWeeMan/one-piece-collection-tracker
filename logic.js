@@ -393,6 +393,19 @@
     return out;
   }
 
+  // Text list of the missing cards, one "Nx Name CODE (V.1) (Set)" line per card, sorted by code.
+  // The collection does not store the version, so it is always V.1 (Base in the catalog).
+  // opts.rarities / opts.sets: lists of values to keep ("" = no rarity); left out = no filter.
+  function missingList(cards, opts){
+    var rar = opts.rarities, sets = opts.sets;
+    return cards.filter(function(c){ return target(c) > Math.min(c.owned || 0, target(c)); })
+      .filter(function(c){ return (!rar || rar.indexOf(c.rarity || '') >= 0) && (!sets || sets.indexOf(c.set) >= 0); })
+      .sort(function(a, b){ return a.code < b.code ? -1 : a.code > b.code ? 1 : 0; })
+      .map(function(c){
+        return (target(c) - Math.min(c.owned || 0, target(c))) + 'x ' + c.name + ' ' + c.code + ' (V.1) (' + c.set + ')';
+      }).join('\n');
+  }
+
   var OPLogic = {
     target: target, normalizeCode: normalizeCode, clampOwned: clampOwned,
     upsertCard: upsertCard, deleteCard: deleteCard, tombstoneAll: tombstoneAll,
@@ -401,7 +414,7 @@
     mergeSnapshots: mergeSnapshots, canonSnapshot: canonSnapshot,
     parseDeck: parseDeck, decodeOplayDeck: decodeOplayDeck,
     cleanDecks: cleanDecks, mergeDecks: mergeDecks, canonDecks: canonDecks, deckStatus: deckStatus,
-    parseBulk: parseBulk, missingByRarity: missingByRarity
+    parseBulk: parseBulk, missingByRarity: missingByRarity, missingList: missingList
   };
   if(typeof module !== 'undefined' && module.exports) module.exports = OPLogic;
   else root.OPLogic = OPLogic;

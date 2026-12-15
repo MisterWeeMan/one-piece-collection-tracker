@@ -230,3 +230,25 @@ test('missingByRarity: missing copies per set and rarity, complete cards left ou
     'Altro Set': { '': 2 }
   });
 });
+
+test('missingList: one "Nx Name CODE (V.1) (Set)" line per card with missing copies, complete cards left out', function(){
+  var cards = [
+    { code: 'ZZ01-002', name: 'Carta Due', set: 'Set Finto', rarity: 'SR', leader: false, owned: 1 }, // 3 missing
+    { code: 'ZZ01-001', name: 'Capo Uno', set: 'Set Finto', rarity: 'L', leader: true, owned: 0 },    // leader: 1 missing
+    { code: 'ZZ01-003', name: 'Carta Tre', set: 'Set Finto', rarity: 'C', leader: false, owned: 4 }   // complete
+  ];
+  assert.equal(L.missingList(cards, {}),
+    '1x Capo Uno ZZ01-001 (V.1) (Set Finto)\n3x Carta Due ZZ01-002 (V.1) (Set Finto)');
+});
+
+test('missingList: only the chosen rarities and sets, "" is the no-rarity choice', function(){
+  var cards = [
+    { code: 'ZZ01-001', name: 'Uno', set: 'Set A', rarity: 'SR', leader: false, owned: 0 },
+    { code: 'ZZ01-002', name: 'Due', set: 'Set A', rarity: 'C', leader: false, owned: 0 },
+    { code: 'ZZ02-001', name: 'Tre', set: 'Set B', rarity: 'SR', leader: false, owned: 0 },
+    { code: 'ZZ02-002', name: 'Quattro', set: 'Set B', rarity: '', leader: false, owned: 0 }
+  ];
+  assert.equal(L.missingList(cards, { rarities: ['SR'], sets: ['Set A'] }), '4x Uno ZZ01-001 (V.1) (Set A)');
+  assert.equal(L.missingList(cards, { rarities: [''] }), '4x Quattro ZZ02-002 (V.1) (Set B)');
+  assert.equal(L.missingList(cards, { rarities: [] }), '');
+});

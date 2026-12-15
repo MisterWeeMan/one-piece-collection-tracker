@@ -271,6 +271,10 @@
   .btn-danger{ background: transparent; border-color: var(--danger); color: var(--danger); }
   .btn-row{ display:flex; gap: 8px; flex-wrap:wrap; }
   .hint{ font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height:1.5; }
+  .ml-head{ display:flex; align-items:center; gap:8px; margin: 12px 0 6px; font-size: 12.5px; color: var(--text-muted); }
+  .ml-head b{ font-weight: normal; margin-right:auto; }
+  .ml-list{ display:flex; flex-wrap:wrap; gap: 0 16px; max-height: 200px; overflow-y:auto; }
+  .ml-list label{ display:flex; align-items:center; gap:6px; min-height: 32px; font-size: 13px; }
   .msg{ font-size: 12.5px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; display:none; }
   .msg.show{ display:block; }
   .msg.ok{ background: rgba(79,167,158,0.15); color: var(--teal); }
@@ -506,6 +510,18 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
           <p class="hint">Una carta per riga: <b>codice | nome | set | rarità | L</b> (rarità e "L" finale sono opzionali; "L" indica una carta Leader con obiettivo 1x). Le righe già usate in formato precedente, senza colonna rarità, restano valide. In alternativa puoi incollare un array JSON con i campi code, name, set, rarity, leader.</p>
           <div class="btn-row" style="margin-top:10px;"><button class="btn btn-gold" id="bulk-submit">Importa carte</button></div>
           <div class="msg" id="bulk-msg"></div>
+        </div>
+
+        <div class="manage-section">
+          <h3>Lista carte mancanti</h3>
+          <p class="hint" style="margin-top:0;">Copia le carte che ti mancano, una per riga: <b>2x Nome CODICE (V.1) (Set)</b>. La versione è sempre V.1, perché la collezione non la salva.</p>
+          <div class="ml-head"><b>Rarità</b><button class="reset" data-ml="ml-rarities:1">Tutte</button><button class="reset" data-ml="ml-rarities:0">Nessuna</button></div>
+          <div class="ml-list" id="ml-rarities"></div>
+          <div class="ml-head"><b>Set</b><button class="reset" data-ml="ml-sets:1">Tutti</button><button class="reset" data-ml="ml-sets:0">Nessuno</button></div>
+          <div class="ml-list" id="ml-sets"></div>
+          <div class="btn-row" style="margin-top:12px;"><button class="btn btn-gold" id="ml-copy">Copia lista</button></div>
+          <div class="msg" id="ml-msg"></div>
+          <div class="field" style="margin-top:10px;"><textarea id="ml-text" readonly hidden aria-label="Lista carte mancanti"></textarea></div>
         </div>
 
         <div class="manage-section">
@@ -1475,6 +1491,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     ['checklist', 'wishlist', 'trades', 'stats', 'decks', 'settings'].forEach(function(n){ document.body.classList.toggle('view-' + n, n === v); });
     closeMore();
     document.getElementById('more-btn').classList.toggle('on', v === 'stats' || v === 'settings');
+    if(v === 'settings') fillMissingForm();
     closeSheet();
     renderRail();
     renderList();
@@ -1841,6 +1858,45 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     render();
     document.getElementById('bulk-text').value = '';
     showMsg('bulk-msg', added + ' aggiunte, ' + updated + ' aggiornate' + (failed ? ', ' + failed + ' ignorate' : '') + '.', true);
+  });
+
+  // Missing-cards list: the checkboxes are rebuilt (all ticked) every time the Impostazioni page opens.
+  function fillMissingForm(){
+    var rars = {}, firstOfSet = {};
+    state.cards.forEach(function(c){ rars[c.rarity || ''] = 1; if(!firstOfSet[c.set]) firstOfSet[c.set] = c; });
+    var sets = Object.keys(firstOfSet).sort(function(a, b){
+      var ra = setGroupRank([firstOfSet[a]]), rb = setGroupRank([firstOfSet[b]]);
+      return ra !== rb ? ra - rb : a.localeCompare(b);
+    });
+    function boxes(id, values, label){
+      document.getElementById(id).innerHTML = values.map(function(v){
+        return '<label><input type="checkbox" checked value="' + escapeHtml(v) + '" />' + escapeHtml(label(v)) + '</label>';
+      }).join('');
+    }
+    boxes('ml-rarities', Object.keys(rars).sort(rarityCmp), function(r){ return r || 'Senza rarità'; });
+    boxes('ml-sets', sets, function(n){ return n; });
+  }
+  function ticked(id){
+    return Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(function(i){ return i.value; });
+  }
+  document.querySelectorAll('[data-ml]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.getAttribute('data-ml').split(':');
+      document.querySelectorAll('#' + p[0] + ' input').forEach(function(i){ i.checked = p[1] === '1'; });
+    });
+  });
+  document.getElementById('ml-copy').addEventListener('click', function(){
+    var text = L.missingList(state.cards, { rarities: ticked('ml-rarities'), sets: ticked('ml-sets') });
+    var box = document.getElementById('ml-text');
+    box.value = text;
+    box.hidden = !text;
+    if(!text){ showMsg('ml-msg', 'Nessuna carta mancante con questi filtri.', false); return; }
+    var n = text.split('\n').length + (text.split('\n').length === 1 ? ' riga' : ' righe');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){
+      showMsg('ml-msg', 'Copiate ' + n + ' negli appunti.', true);
+    }, function(){
+      showMsg('ml-msg', n + ': copia non riuscita, seleziona il testo qui sotto.', false);
+    });
   });
 
   document.getElementById('export-btn').addEventListener('click', function(){
