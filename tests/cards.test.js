@@ -1,4 +1,4 @@
-// Changes to cards (add, import, delete, squares, wishlist), history and bulk import.
+// Changes to cards (add, import, delete, squares), history and bulk import.
 // In-memory objects and made-up cards only (ZZ01-...): no localStorage, Firestore or real data.
 var test = require('node:test');
 var assert = require('node:assert/strict');
@@ -82,65 +82,6 @@ test('toggleOwned: second tap on the last square goes back, limits respected', f
   var l = { code: 'ZZ01-002', leader: true, owned: 0 };
   L.toggleOwned(l, 3, 14); // one square beyond a Leader's target
   assert.equal(l.owned, 1);
-});
-
-test('toggleWish: the wishlist key exists only when active, never false', function(){
-  var c = { code: 'ZZ01-001', owned: 0 };
-  L.toggleWish(c, 5);
-  assert.equal(c.wishlist, true);
-  assert.equal(c.updatedAt, 5);
-  L.toggleWish(c, 6);
-  assert.equal('wishlist' in c, false);
-  assert.equal(c.updatedAt, 6);
-});
-
-// ---- trade list (copies in the binder, separate from "owned") ----
-test('toggleTrade: first tap adds the given version with 1 copy, second tap removes the key; owned untouched', function(){
-  var c = { code: 'ZZ01-001', owned: 2 };
-  L.toggleTrade(c, '111', 5);
-  assert.deepEqual(c.trade, { '111': 1 });
-  assert.equal(c.updatedAt, 5);
-  assert.equal(c.owned, 2);
-  L.toggleTrade(c, '111', 6);
-  assert.equal('trade' in c, false);
-  assert.equal(c.updatedAt, 6);
-  assert.equal(c.owned, 2);
-});
-
-test('setTradeCopies: sets or adds a version; 0 removes it and the last one takes the card out of the list', function(){
-  var c = { code: 'ZZ01-001', owned: 0 };
-  L.toggleTrade(c, '111', 5);
-  L.setTradeCopies(c, '111', 3, 6);
-  L.setTradeCopies(c, '222', 1, 7);
-  assert.deepEqual(c.trade, { '111': 3, '222': 1 });
-  assert.equal(c.updatedAt, 7);
-  L.setTradeCopies(c, '111', 0, 8);
-  assert.deepEqual(c.trade, { '222': 1 });
-  L.setTradeCopies(c, '222', 0, 9);
-  assert.equal('trade' in c, false);
-  assert.equal(c.updatedAt, 9);
-});
-
-test('moveTradeVersion: the copies go to the other version, added up when it is already in the list', function(){
-  var c = { code: 'ZZ01-001', owned: 0, trade: { '111': 2 } };
-  L.moveTradeVersion(c, '111', '222', 5);
-  assert.deepEqual(c.trade, { '222': 2 });
-  assert.equal(c.updatedAt, 5);
-  L.setTradeCopies(c, '333', 1, 6);
-  L.moveTradeVersion(c, '333', '222', 7);
-  assert.deepEqual(c.trade, { '222': 3 });
-  assert.equal(c.updatedAt, 7);
-});
-
-test('moveTradeVersion: same version, or a version not in the list, changes nothing', function(){
-  var c = { code: 'ZZ01-001', owned: 0, trade: { '111': 2 } };
-  L.moveTradeVersion(c, '111', '111', 5);
-  L.moveTradeVersion(c, '999', '222', 6);
-  assert.deepEqual(c.trade, { '111': 2 });
-  assert.equal('updatedAt' in c, false);
-  var d = { code: 'ZZ01-002', owned: 0 };
-  L.moveTradeVersion(d, '111', '222', 7);
-  assert.equal('trade' in d, false);
 });
 
 // ---- history ----

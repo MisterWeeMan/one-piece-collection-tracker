@@ -14,7 +14,7 @@ Personal hobby project.
 
 ## What it is
 
-A static web app to track a One Piece TCG (trading card game) collection: checklist per set, wishlist, statistics, card detail dialog with images and variants (parallel, alternate art, promo). UI in Italian. Hosted on GitHub Pages from `main`: https://misterweeman.github.io/one-piece-collection-tracker/ — **pushing to `main` deploys**, so test before pushing.
+A static web app to track a One Piece TCG (trading card game) collection: checklist per set, decks, statistics, card detail dialog with images and variants (parallel, alternate art, promo). UI in Italian. Hosted on GitHub Pages from `main`: https://misterweeman.github.io/one-piece-collection-tracker/ — **pushing to `main` deploys**, so test before pushing.
 
 ## Files
 
@@ -42,17 +42,18 @@ A static web app to track a One Piece TCG (trading card game) collection: checkl
   - TDD decides the order, `ponytail` decides the size: one small test per behavior, no test for trivial changes, no extra abstractions "to make it testable". If the skill suggests something that breaks this file (new dependency, real data in tests, browser automation), this file wins.
   - Run `node --test` before saying a change is done and before any push (a push deploys).
   - **Tests never touch real data:** in-memory objects and made-up cards only, no `localStorage`, no Firestore, never the user's collection.
-  - The UI is not covered by tests. After a UI change describe what to check by hand (desktop and phone width, checklist, wishlist, detail dialog). Google login and sync need a real browser session with the user's account: ask the user to test them.
+  - The UI is not covered by tests. After a UI change describe what to check by hand (desktop and phone width, checklist, detail dialog). Google login and sync need a real browser session with the user's account: ask the user to test them.
   - Not chosen: browser automation (Playwright), because it adds dependencies and maintenance. Reconsider only when the UI is stable, and discuss it first.
+- Wishlist and trade list were removed from the app (user's decision, 2026-12-28). Cards may still carry the old `wishlist` and `trade` keys: nothing reads them, leave them in the stored data.
 - Data safety: `localStorage` and Firestore hold the user's real collection and decks. Never change the stored format without discussing a migration first: `op-collection-cards` entries, `op-collection-meta` and `op-collection-decks` in `localStorage`; the `collection` and `decks` documents in Firestore.
 
 ## Git workflow
 
-- Remote `origin`: https://github.com/MisterWeeMan/one-piece-collection-tracker (private). Default branch `main`.
+- Remote `origin`: https://github.com/MisterWeeMan/one-piece-collection-tracker (private; fetched and pushed over SSH, see below). Default branch `main`.
 - **Only `main`; never create branches, and no PRs** (user's rule, 2026-11-05; the user is the only user of the app). Commit and push directly on `main`, only when asked. Short English commit subjects in the imperative ("Add EB05 to release-order table"). A push to `main` deploys the site, so say so before pushing. Old feature branches were deleted; do not recreate them.
-- **Two GitHub accounts are logged in on this PC.** This repo must use the personal one: `gh auth status` must show `MisterWeeMan` as active before any git or `gh` operation on this repo: if it does not, switch first (`gh auth switch --user MisterWeeMan`) and do not switch back afterwards (user's rule, 2026-11-13). The work account `UMattiaBano` belongs to ExSVN; never push this repo with it. Local git identity is set in this repo only (`MisterWeeMan`, personal email); do not change global git config. A hook (`.claude/hooks/check-gh-account.mjs`) blocks git commands while the active account is not `MisterWeeMan`, so run the switch as its own command before the git command, not chained with it.
+- **Never push with the work account.** The work account `UMattiaBano` belongs to ExSVN; this repo is the personal `MisterWeeMan` one. On this PC (checked 2026-12-15) `gh` has only `UMattiaBano` logged in and the hook `.claude/hooks/check-gh-account.mjs` does not exist, so the old rule "`gh auth status` must show `MisterWeeMan`" cannot be met and does not apply to `git` here. Local git identity is set in this repo only (`Mattia`, personal email); do not change global git config.
 - **Pull first.** The nightly workflow commits `card-catalog.json` to `main` by itself, so `main` can be ahead of the local copy: run `git pull` before working on the repo and before any push.
-- The repo uses HTTPS with `gh` as credential helper (set in the local `.git/config`).
+- **The repo uses SSH, not HTTPS** (`origin` = `git@github.com:MisterWeeMan/...`). The local `.git/config` sets `core.sshCommand` to a dedicated write deploy key (`~/.ssh/MisterWeeMan-one-piece-tracker`, `IdentitiesOnly=yes`), so `gh` is not involved in pushes. Before every push check that `ssh -F /dev/null -i ~/.ssh/MisterWeeMan-one-piece-tracker -o IdentitiesOnly=yes -T git@github.com` answers `Hi MisterWeeMan/one-piece-collection-tracker!`; if not, stop and tell the user, never fall back to another key.
 
 ## Google login and Firestore rules
 

@@ -41,9 +41,6 @@
   .switch{ display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--bg); border:1px solid var(--border); }
   .sw{ display:flex; align-items:center; gap:8px; height:42px; padding:0 20px; border:0; border-radius:999px; background:none; color:var(--text-muted); font-weight:600; font-size:14.5px; }
   .sw.on{ background:var(--gold); color:#2B2107; }
-  .count{ font-size:11.5px; background:var(--panel-2); color:var(--text); border-radius:99px; padding:0 7px; }
-  .sw.on .count{ background:rgba(43,33,7,.18); color:#2B2107; }
-  .count:empty{ display:none; }
   .tools{ flex:1 1 200px; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
   .ibtn{ width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:none; color:var(--text-muted); display:flex; align-items:center; justify-content:center; }
   .ibtn.on{ background:var(--gold); border-color:var(--gold); color:#2B2107; }
@@ -102,9 +99,7 @@
   select.sel.on{ border-color:var(--teal); color:var(--teal); }
   .reset{ background:none; border:0; color:var(--text-muted); text-decoration:underline; font-size:13px; padding:0 4px; height:40px; }
   .reset[hidden]{ display:none; }
-  .wf{ display:contents; }
   body:not(.view-checklist) .checklist-only{ display:none !important; }
-  body:not(.view-wishlist) .wishlist-only{ display:none !important; }
   body.view-stats #tb, body.view-settings #tb, body.view-decks #tb{ display:none; }
   body.view-settings #list-container{ display:none; }
   body:not(.view-settings) #settings-pane{ display:none; }
@@ -128,9 +123,6 @@
   .art img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
   .art img.broken{ display:none; }
   .art .ac{ position:relative; font:12px var(--font-mono); color:var(--text-muted); background:rgba(9,21,34,.78); padding:2px 8px; border-radius:6px; }
-  .art .wish-btn, .art .trade-btn{ position:absolute; top:6px; width:40px; height:40px; margin:0; border-radius:50%; background:rgba(9,21,34,.78); }
-  .art .wish-btn{ right:6px; }
-  .art .trade-btn{ left:6px; }
   .meta{ padding:0 4px 4px; display:flex; flex-direction:column; gap:8px; min-width:0; }
   .name{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14.5px; }
   .name[data-detail]{ cursor:pointer; }
@@ -155,29 +147,6 @@
   .square.filled{ background: var(--gold); border-color: var(--gold); }
   .square svg{ width:14px; height:14px; opacity:0; }
   .square.filled svg{ opacity:1; }
-
-  /* WISHLIST (the trade button shares the look of the star) */
-  .wish-btn, .trade-btn{
-    flex-shrink:0; width: 28px; height: 28px; padding:0; border:none; background:transparent; color: var(--text-muted);
-    display:flex; align-items:center; justify-content:center; align-self:center; margin: -4px -4px -4px 0;
-  }
-  .wish-btn svg, .trade-btn svg{ width:20px; height:20px; fill:none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-  .wish-btn.active, .trade-btn.active{ color: var(--gold); }
-  .wish-btn.active svg{ fill: currentColor; }
-  .trade-btn.active svg{ stroke-width: 2.8; }
-
-  /* TRADE LIST: a gallery with one tile per card version in the binder */
-  .trade-gal{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap:12px; }
-  @media (min-width: 861px){ .trade-gal{ grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); } }
-  .trade-entry{ background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:8px; min-width:0; display:flex; flex-direction:column; gap:6px; }
-  .trade-info{ display:flex; flex-direction:column; gap:2px; min-width:0; }
-  .trade-info .name{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; line-height:1.3; min-height:2.6em; }
-  .trade-vlabel{ font-size:12.5px; color:var(--text-muted); }
-  .copies-badge{ position:absolute; top:6px; right:6px; background:rgba(9,21,34,.85); color:var(--gold); border-radius:999px; padding:2px 9px; font-weight:700; font-size:13px; }
-  .trade-entry select.sel{ width:100%; height:32px; padding:0 28px 0 10px; color:var(--text); }
-  .stepper{ display:flex; gap:6px; }
-  .stepper button{ flex:1; height:32px; border-radius:8px; border:1px solid var(--border); background:var(--panel-2); color:var(--text); font-size:18px; line-height:1; padding:0; }
-  .cm-link{ display:flex; align-items:center; justify-content:center; height:32px; padding:0 10px; font-size:13px; }
 
   /* STATISTICS */
   .stats-list{ display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:16px; align-items:start; }
@@ -392,8 +361,6 @@
     .nb.on{ background:var(--gold); color:#2B2107; padding:0 14px; }
     .nb .lbl{ display:none; }
     .nb.on .lbl{ display:inline; }
-    .nb .count{ position:absolute; top:2px; right:0; background:var(--gold); color:#2B2107; font-weight:700; }
-    .nb.on .count{ display:none; }
     /* "Altro": small menu above the bar with the less used sections */
     .more-menu{ position:absolute; right:0; bottom:calc(100% + 10px); display:flex; flex-direction:column; gap:2px; min-width:200px; padding:6px; border-radius:18px; background:var(--bar); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.5); }
     .more-menu[hidden]{ display:none; }
@@ -421,10 +388,8 @@
     <div class="brand"><span class="logo">OP</span><b>Collezione</b></div>
     <nav class="switch" aria-label="Sezioni">
       <button class="sw on" data-view="checklist"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12.5l1.5 1.5 2.5-3M3.5 18.5l1.5 1.5 2.5-3"/></svg>Checklist</button>
-      <button class="sw" data-view="wishlist"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></svg>Desideri<span class="count wish-count"></span></button>
       <button class="sw" data-view="stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Statistiche</button>
       <button class="sw" data-view="decks"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="13" height="13.5" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/></svg>Mazzi</button>
-      <button class="sw" data-view="trades"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Scambi</button>
     </nav>
     <div class="tools">
       <button class="ibtn" data-view="settings" aria-label="Impostazioni"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
@@ -465,10 +430,6 @@
           <option value="promo">Promo</option>
         </select>
         <button class="reset checklist-only" id="reset-filters" hidden>Reimposta filtri</button>
-        <div class="wf wishlist-only" id="wish-filters">
-          <select class="sel" id="wish-set-filter" aria-label="Set"><option value="">Tutti i set</option></select>
-          <select class="sel" id="wish-rarity-filter" aria-label="Rarità"><option value="">Tutte le rarità</option></select>
-        </div>
       </div>
 
       <div id="list-container"></div>
@@ -542,9 +503,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
 
   <nav class="bnav" aria-label="Sezioni">
     <button class="nb on" data-view="checklist" aria-label="Checklist"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6.5l1.5 1.5 2.5-3M3.5 12.5l1.5 1.5 2.5-3M3.5 18.5l1.5 1.5 2.5-3"/></svg><span class="lbl">Checklist</span></button>
-    <button class="nb" data-view="wishlist" aria-label="Desideri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/></svg><span class="lbl">Desideri</span><span class="count wish-count"></span></button>
     <button class="nb" data-view="decks" aria-label="Mazzi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="13" height="13.5" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v11"/></svg><span class="lbl">Mazzi</span></button>
-    <button class="nb" data-view="trades" aria-label="Scambi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span class="lbl">Scambi</span></button>
     <button class="nb" id="more-btn" aria-label="Altro" aria-haspopup="true" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span class="lbl">Altro</span></button>
     <div class="more-menu" id="more-menu" hidden>
       <button class="mi" data-view="stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Statistiche</button>
@@ -622,17 +581,17 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
   // deleted: { CODE: timestamp } are the tombstones of deleted cards (without them a deletion
   // would be undone by merging with another device); history: { 'YYYY-MM-DD': {t, owned, target} }.
   var meta = { deleted: {}, history: {} };
-  var state = { cards: [], filter: 'all', setFilter: '', rarityFilter: '', categoryFilter: '', search: '', searches: {}, collapsed: {}, view: 'checklist', wishSetFilter: '', wishRarityFilter: '', statsCategory: '' };
+  var state = { cards: [], filter: 'all', setFilter: '', rarityFilter: '', categoryFilter: '', search: '', searches: {}, collapsed: {}, view: 'checklist', statsCategory: '' };
 
   // Real chronological order of the sets (card code), newest first.
   // Used to sort the checklist groups automatically: nothing is stored, it is
   // always recomputed from the card codes, so it stays consistent on every device.
   var SET_RELEASE_ORDER = [
-    'ST37','ST38','OP18','EB05','OP17','ST31','ST32','ST33','ST34','ST35','ST36','OP16','ST30','OP15','EB03','EB04',
-    'OP14','ST29','OP13','PRB02','ST22','OP12','OP11','ST23','ST24','ST25','ST26','ST27','ST28',
-    'EB02','OP10','ST21','OP09','PRB01','ST15','ST16','ST17','ST18','ST19','ST20','OP08','ST14',
-    'OP07','EB01','ST13','OP06','ST12','ST11','OP05','ST10','OP04','ST08','ST09','OP03','ST07',
-    'OP02','ST06','ST05','OP01','ST01','ST02','ST03','ST04'
+    'ST38','ST37','OP18','EB05','OP17','ST36','ST35','ST34','ST33','ST32','ST31','OP16','ST30',
+    'OP15','EB04','EB03','OP14','ST29','OP13','PRB02','OP12','OP11','ST28','ST27','ST26','ST25',
+    'ST24','ST23','ST22','EB02','OP10','ST21','OP09','PRB01','ST20','ST19','ST18','ST17','ST16',
+    'ST15','OP08','ST14','OP07','EB01','ST13','OP06','ST12','ST11','OP05','ST10','OP04','ST09',
+    'ST08','OP03','ST07','OP02','ST06','ST05','OP01','ST04','ST03','ST02','ST01'
   ];
   var SET_RELEASE_RANK = {};
   SET_RELEASE_ORDER.forEach(function(code, i){ SET_RELEASE_RANK[code] = i; });
@@ -1102,14 +1061,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
       document.getElementById('pick-name').textContent = name;
       document.getElementById('pick-bar').style.width = pct + '%';
       document.getElementById('pick-val').textContent = owned + ' / ' + tgt;
-    } else if(state.view === 'wishlist'){
-      var n = state.cards.filter(function(c){ return c.wishlist; }).length;
-      title = 'Desideri';
-      count = n ? n + (n === 1 ? ' carta' : ' carte') : '';
-    } else if(state.view === 'trades'){
-      var nt = state.cards.filter(function(c){ return c.trade; }).length;
-      title = 'Scambi';
-      count = nt ? nt + (nt === 1 ? ' carta' : ' carte') : '';
     } else if(state.view === 'decks'){
       title = 'Mazzi';
       count = decks.list.length ? decks.list.length + (decks.list.length === 1 ? ' mazzo' : ' mazzi') : '';
@@ -1163,110 +1114,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
 
   function isCollapsed(setName){
     return state.collapsed.hasOwnProperty(setName) ? state.collapsed[setName] : true;
-  }
-
-  function starSvg(){
-    return '<svg viewBox="0 0 24 24"><polygon points="12 2.8 14.8 8.9 21.4 9.6 16.5 14.1 17.9 20.6 12 17.3 6.1 20.6 7.5 14.1 2.6 9.6 9.2 8.9"/></svg>';
-  }
-
-  function wishBtn(c){
-    return '<button class="wish-btn' + (c.wishlist ? ' active' : '') + '" data-wish="' + escapeHtml(c.code) + '" aria-pressed="' + (c.wishlist ? 'true' : 'false') + '" aria-label="' + (c.wishlist ? 'Rimuovi dai desideri' : 'Aggiungi ai desideri') + '">' + starSvg() + '</button>';
-  }
-
-  function updateWishTab(){
-    var n = state.cards.filter(function(c){ return c.wishlist; }).length;
-    document.querySelectorAll('.wish-count').forEach(function(el){ el.textContent = n || ''; });
-  }
-
-  // The filter options only contain sets and rarities present in the wishlist;
-  // if the selected value is no longer available (card removed) the filter resets.
-  function fillWishSelect(id, allLabel, values, current){
-    var sel = document.getElementById(id);
-    sel.innerHTML = '<option value="">' + allLabel + '</option>' + values.map(function(v){
-      return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>';
-    }).join('');
-    var keep = values.indexOf(current) !== -1 ? current : '';
-    sel.value = keep;
-    return keep;
-  }
-
-  function updateWishFilters(wishCards){
-    var sets = Array.from(new Set(wishCards.map(function(c){ return c.set; }))).sort();
-    var rarities = Array.from(new Set(wishCards.map(function(c){ return c.rarity || ''; }).filter(Boolean))).sort();
-    state.wishSetFilter = fillWishSelect('wish-set-filter', 'Tutti i set', sets, state.wishSetFilter);
-    state.wishRarityFilter = fillWishSelect('wish-rarity-filter', 'Tutte le rarità', rarities, state.wishRarityFilter);
-    document.getElementById('wish-filters').style.display = wishCards.length ? '' : 'none';
-    document.getElementById('wish-set-filter').classList.toggle('on', !!state.wishSetFilter);
-    document.getElementById('wish-rarity-filter').classList.toggle('on', !!state.wishRarityFilter);
-  }
-
-  // ---- TRADE LIST ----
-  // Cards in the binder taken to a tournament. card.trade = { versionId: copies }, apart from "owned" (see logic.js).
-  function tradeBtn(c){
-    var on = !!c.trade;
-    return '<button class="trade-btn' + (on ? ' active' : '') + '" data-trade="' + escapeHtml(c.code) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? 'Togli dagli scambi' : 'Aggiungi agli scambi') + '">'
-      + '<svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></button>';
-  }
-
-  function variantsOf(code){ var e = catalog && catalog[code]; return (e && e.variants) || []; }
-
-  // shortcut: version id "0" = catalog not available when the card entered the list; shown as "Base" without a
-  // cover, and the real versions can still be added from the Scambi page once the catalog loads.
-  function versionLabel(code, id){
-    var v = variantsOf(code).filter(function(x){ return String(x[0]) === id; })[0];
-    return v ? v[1] : (id === '0' ? 'Base' : 'Versione ' + id);
-  }
-
-  var CM_URL = 'https://www.cardmarket.com/it/OnePiece/Products/Search?searchString=';
-
-  // Version ids of a card in catalog order (Base first), unknown ids last.
-  function tradeIds(c){
-    var vs = variantsOf(c.code).map(function(v){ return String(v[0]); });
-    return Object.keys(c.trade).sort(function(a, b){
-      var x = vs.indexOf(a), y = vs.indexOf(b);
-      return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
-    });
-  }
-
-  // One tile per card version in the binder: cover with the copies badge, name, version selector (picking another
-  // version moves the copies there "m:", or adds it as a separate tile "a:"), copies buttons, Cardmarket link.
-  function tradeEntryHtml(c, id){
-    var code = escapeHtml(c.code), eid = escapeHtml(id), n = c.trade[id];
-    var img = id === '0' ? imgFor(c.code) : tcgImg(id, 400);
-    var others = variantsOf(c.code).filter(function(v){ return !c.trade.hasOwnProperty(String(v[0])); });
-    function opts(prefix){
-      return others.map(function(v){ return '<option value="' + prefix + escapeHtml(String(v[0])) + '">' + escapeHtml(v[1]) + '</option>'; }).join('');
-    }
-    return '<div class="trade-entry"><div class="art" data-detail="' + code + '">'
-      + (img ? '<img src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '')
-      + '<span class="copies-badge">×' + n + '</span></div>'
-      + '<div class="trade-info"><span class="trade-vlabel">' + code + '</span><span class="name" data-detail="' + code + '">' + escapeHtml(c.name) + '</span></div>'
-      + '<select class="sel" data-trade-version="' + code + '" data-ver="' + eid + '" aria-label="Versione"><option value="">' + escapeHtml(versionLabel(c.code, id)) + '</option>'
-      + (others.length ? '<optgroup label="Cambia versione">' + opts('m:') + '</optgroup><optgroup label="Aggiungi una scheda">' + opts('a:') + '</optgroup>' : '') + '</select>'
-      + '<div class="stepper"><button data-trade-step="-1" data-code="' + code + '" data-ver="' + eid + '" aria-label="Togli una copia">−</button>'
-      + '<button data-trade-step="1" data-code="' + code + '" data-ver="' + eid + '" aria-label="Aggiungi una copia">+</button></div>'
-      + '<a class="btn cm-link" href="' + CM_URL + encodeURIComponent(c.code) + '" target="_blank" rel="noopener noreferrer">Cardmarket ↗</a></div>';
-  }
-
-  // Flat list sorted by code, filtered by the search box (the binder is searched by code or name).
-  function renderTrades(){
-    var container = document.getElementById('list-container');
-    var q = state.search.trim().toLowerCase();
-    var all = state.cards.filter(function(c){ return c.trade; });
-    if(all.length === 0){
-      container.innerHTML = '<div class="empty-state"><p><b>La lista degli scambi è vuota.</b></p>'
-        + '<p>Tocca il bottone con le frecce su una carta della checklist per aggiungerla qui.</p></div>';
-      return;
-    }
-    var items = all.filter(function(c){ return !q || (c.code + ' ' + c.name).toLowerCase().indexOf(q) !== -1; })
-      .sort(function(a, b){ return a.code.localeCompare(b.code); });
-    if(items.length === 0){
-      container.innerHTML = '<div class="empty-state"><p>Nessuna carta degli scambi corrisponde alla ricerca.</p></div>';
-      return;
-    }
-    var entries = '';
-    items.forEach(function(c){ tradeIds(c).forEach(function(id){ entries += tradeEntryHtml(c, id); }); });
-    container.innerHTML = '<div class="trade-gal">' + entries + '</div>';
   }
 
   // ---- STATISTICS ----
@@ -1488,7 +1335,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
       b.classList.toggle('on', on);
       if(on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    ['checklist', 'wishlist', 'trades', 'stats', 'decks', 'settings'].forEach(function(n){ document.body.classList.toggle('view-' + n, n === v); });
+    ['checklist', 'stats', 'decks', 'settings'].forEach(function(n){ document.body.classList.toggle('view-' + n, n === v); });
     closeMore();
     document.getElementById('more-btn').classList.toggle('on', v === 'stats' || v === 'settings');
     if(v === 'settings') fillMissingForm();
@@ -1507,54 +1354,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     setView('checklist');
   }
 
-  function renderWishlist(){
-    var container = document.getElementById('list-container');
-    var q = state.search.trim().toLowerCase();
-    var all = state.cards.filter(function(c){ return c.wishlist; });
-    updateWishFilters(all);
-    var items = all.filter(function(c){
-      if(state.wishSetFilter && c.set !== state.wishSetFilter) return false;
-      if(state.wishRarityFilter && (c.rarity||'') !== state.wishRarityFilter) return false;
-      return !q || (c.code + ' ' + c.name).toLowerCase().indexOf(q) !== -1;
-    });
-    if(all.length === 0){
-      container.innerHTML = '<div class="empty-state"><p><b>La lista dei desideri è vuota.</b></p>'
-        + '<p>Tocca la stella su una carta della checklist per aggiungerla qui.</p></div>';
-      return;
-    }
-    if(items.length === 0){
-      container.innerHTML = '<div class="empty-state"><p>Nessuna carta dei desideri corrisponde alla ricerca.</p></div>';
-      return;
-    }
-    // Like the checklist: one group per set (newest first), with a gallery when open.
-    // Inside a set the cards still to get come first, the complete ones last.
-    var groups = {};
-    items.forEach(function(c){ (groups[c.set] || (groups[c.set] = [])).push(c); });
-    var order = Object.keys(groups);
-    order.forEach(function(name){
-      groups[name].sort(function(a,b){
-        var da = a.owned >= target(a) ? 1 : 0, db = b.owned >= target(b) ? 1 : 0;
-        return da !== db ? da - db : a.code.localeCompare(b.code);
-      });
-    });
-    order.sort(function(a,b){
-      var ra = setGroupRank(groups[a]), rb = setGroupRank(groups[b]);
-      return ra !== rb ? ra - rb : a.localeCompare(b);
-    });
-    var single = !!state.wishSetFilter;
-    var html = '';
-    order.forEach(function(name){
-      var cards = groups[name], key = 'wish:' + name;
-      var collapsed = !single && isCollapsed(key);
-      html += '<div class="set-group">';
-      if(!single) html += setHeadHtml(name, key, collapsed, cards.length + (cards.length === 1 ? ' carta' : ' carte'));
-      if(!collapsed) html += '<div class="grid">' + cards.map(tileHtml).join('') + '</div>';
-      html += '</div>';
-    });
-    container.innerHTML = html;
-  }
-
-  // Collapsible set header; key tells apart the open/closed state of checklist and wishlist.
+  // Collapsible set header; key identifies its open/closed state.
   function setHeadHtml(name, key, collapsed, countText){
     return '<div class="set-head' + (collapsed ? '' : ' pinned') + '" data-ckey="' + escapeHtml(key) + '">'
       + '<div class="set-head-left"><svg class="chevron' + (collapsed ? ' collapsed' : '') + '" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
@@ -1573,7 +1373,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     var h = '<div class="tile' + (c.owned >= t ? ' complete' : '') + '" data-code="' + code + '">';
     h += '<div class="art" data-detail="' + code + '">';
     if(img) h += '<img src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
-    h += '<span class="ac">' + code + '</span>' + wishBtn(c) + tradeBtn(c) + '</div>';
+    h += '<span class="ac">' + code + '</span></div>';
     h += '<div class="meta"><span class="name" data-detail="' + code + '">' + escapeHtml(c.name) + '</span><div class="r2">';
     if(c.rarity) h += '<span class="rarity-pill ' + rarityClass(c.rarity) + '">' + escapeHtml(c.rarity) + '</span>';
     if(c.leader) h += '<span class="leader-pill">Leader</span>';
@@ -1588,8 +1388,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     renderHead();
     markFilters();
     if(state.view === 'settings') return;
-    if(state.view === 'wishlist'){ renderWishlist(); return; }
-    if(state.view === 'trades'){ renderTrades(); return; }
     if(state.view === 'decks'){ renderDecks(); return; }
     if(state.view === 'stats'){ renderStats(); return; }
     var container = document.getElementById('list-container');
@@ -1624,7 +1422,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
   }
 
   function render(){
-    updateWishTab();
     updateRaritySelect();
     renderRail();
     renderList();
@@ -1637,16 +1434,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
 
   document.getElementById('rarity-filter').addEventListener('change', function(e){
     state.rarityFilter = e.target.value;
-    renderList();
-  });
-
-  document.getElementById('wish-set-filter').addEventListener('change', function(e){
-    state.wishSetFilter = e.target.value;
-    renderList();
-  });
-
-  document.getElementById('wish-rarity-filter').addEventListener('change', function(e){
-    state.wishRarityFilter = e.target.value;
     renderList();
   });
 
@@ -1703,18 +1490,8 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
   });
   document.addEventListener('click', function(e){ if(!e.target.closest('#more-btn, #more-menu')) closeMore(); });
 
-  // Trade list: the version selector of a tile. "m:" moves the copies to that version, "a:" adds it as a separate tile (1 copy).
   document.getElementById('list-container').addEventListener('change', function(e){
-    if(e.target.closest('[data-stats-category]')){ state.statsCategory = e.target.value; renderStats(); return; }
-    var sel = e.target.closest('[data-trade-version]');
-    if(!sel || !sel.value) return;
-    var tc = findCard(sel.getAttribute('data-trade-version'));
-    if(!tc) return;
-    var to = sel.value.slice(2);
-    if(sel.value.charAt(0) === 'm') L.moveTradeVersion(tc, sel.getAttribute('data-ver'), to, Date.now());
-    else L.setTradeCopies(tc, to, 1, Date.now());
-    scheduleSave();
-    renderList();
+    if(e.target.closest('[data-stats-category]')){ state.statsCategory = e.target.value; renderStats(); }
   });
 
   // Trend chart readout: hovering (mouse) or tapping (touch) a day moves the marker and shows that day's numbers.
@@ -1736,47 +1513,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     if(e.target.closest('[data-deck-delete]')){ deleteDeck(); return; }
     var goto = e.target.closest('[data-goto-set]');
     if(goto){ goToSet(goto.getAttribute('data-goto-set')); return; }
-    // The binder button on a tile: the card enters the trade list with the first catalog version, 1 copy.
-    var trade = e.target.closest('.trade-btn');
-    if(trade){
-      var tcard = findCard(trade.getAttribute('data-trade'));
-      if(tcard) loadCatalog().then(function(cat){
-        var vs = cat[tcard.code] && cat[tcard.code].variants;
-        L.toggleTrade(tcard, vs && vs[0] ? String(vs[0][0]) : '0', Date.now());
-        scheduleSave();
-        trade.classList.toggle('active', !!tcard.trade);
-        trade.setAttribute('aria-pressed', tcard.trade ? 'true' : 'false');
-        trade.setAttribute('aria-label', tcard.trade ? 'Togli dagli scambi' : 'Aggiungi agli scambi');
-      });
-      return;
-    }
-    var step = e.target.closest('[data-trade-step]');
-    if(step){
-      var scard = findCard(step.getAttribute('data-code')), ver = step.getAttribute('data-ver');
-      if(scard && scard.trade){
-        L.setTradeCopies(scard, ver, (scard.trade[ver] || 0) + parseInt(step.getAttribute('data-trade-step'), 10), Date.now());
-        scheduleSave();
-        renderList();
-      }
-      return;
-    }
-    var wish = e.target.closest('.wish-btn');
-    if(wish){
-      var wc = findCard(wish.getAttribute('data-wish'));
-      if(wc){
-        L.toggleWish(wc, Date.now());
-        scheduleSave();
-        updateWishTab();
-        if(state.view === 'wishlist'){
-          renderList();
-        } else {
-          wish.classList.toggle('active', !!wc.wishlist);
-          wish.setAttribute('aria-pressed', wc.wishlist ? 'true' : 'false');
-          wish.setAttribute('aria-label', wc.wishlist ? 'Rimuovi dai desideri' : 'Aggiungi ai desideri');
-        }
-      }
-      return;
-    }
     var setHead = e.target.closest('.set-head');
     if(setHead){
       var key = setHead.getAttribute('data-ckey');
@@ -2018,8 +1754,6 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     var t = target(card);
     detailRow(dl, 'Set', card.set);
     detailRow(dl, 'Copie', Math.min(card.owned || 0, t) + ' / ' + t);
-    if(card.wishlist) detailRow(dl, 'Desideri', 'Sì');
-    if(card.trade) detailRow(dl, 'Scambi', Object.keys(card.trade).reduce(function(n, k){ return n + card.trade[k]; }, 0) + ' in album');
     if(!entry) return;
     detailRow(dl, 'Tipo', TYPE_IT[entry.type] || entry.type);
     detailRow(dl, 'Colore', entry.color && entry.color.split(';').map(function(c){ return COLOR_IT[c] || c; }).join(' / '));
@@ -2192,7 +1926,7 @@ OP01-003 | Nami | OP-01 Romance Dawn | C"></textarea>
     document.getElementById('catalog-info').textContent = n
       ? n.toLocaleString('it-IT') + ' codici' + (d && !isNaN(d) ? ' · aggiornato il ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '')
       : 'non disponibile';
-    if(state.view === 'checklist' || state.view === 'decks' || state.view === 'trades') renderList();
+    if(state.view === 'checklist' || state.view === 'decks') renderList();
   });
   // Cleanup of the old Gist sync: the token is no longer needed and must not stay in clear text in the browser.
   localStorage.removeItem('op-gh-token');
